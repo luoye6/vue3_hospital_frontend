@@ -38,7 +38,7 @@
         type="textarea"
         :disabled="isLoading"
         v-model="inputMessage"
-        placeholder="请输入您的问题"
+        placeholder="请输入您的相关病症（发热，吃不下饭，呕吐，腹泻等）"
         @keyup.enter="sendMessage"
       >
       </el-input>
@@ -128,7 +128,7 @@ const scrollToBottom = () => {
 onMounted(() => {
   sseMessages.value.push({
     role: "bot",
-    content: "欢迎使用 ProChat ，我是你的专属机器人。"
+    content: "欢迎使用 ProChat ，我是你的专属医疗机器人。"
   });
 });
 </script>

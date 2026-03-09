@@ -23,7 +23,7 @@
             :icon="Promotion"
             v-if="!addPost"
           >
-            分享面经
+            分享经历
           </el-button>
           <el-button
             type="success"
@@ -31,7 +31,7 @@
             :icon="Back"
             :style="{ marginLeft: addPost ? '100px' : '30px' }"
           >
-            返回面经列表
+            返回帖子列表
           </el-button>
         </el-col>
       </el-row>

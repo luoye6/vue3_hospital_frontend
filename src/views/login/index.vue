@@ -16,7 +16,7 @@
             />
             <h1 style="text-align: center; line-height: 128px">Hello</h1>
           </el-row>
-          <h2>欢迎来到智能 AI 编程面试刷题平台</h2>
+          <h2>欢迎来到智能 AI 患者就医平台</h2>
           <el-form-item prop="userAccount">
             <el-input
               :prefix-icon="User"
@@ -52,22 +52,6 @@
           </el-form-item>
         </el-form>
       </el-col>
-    </el-row>
-    <el-row>
-      <p class="login_footer">
-        <i class="iconfont icon-banquan" style="font-size: 18px"></i>
-        2023 小白条出品 |
-        <a href="https://beian.miit.gov.cn/#/Integrated/index"
-          >浙ICP备2023044565号-1</a
-        >
-        |<a href="https://beian.mps.gov.cn/#/query/webSearch">
-          <img
-            src="../../assets/images/logoPolice.png"
-            style="height: 16px; width: 16px; margin: 5px 0px 0px 5px"
-          />
-          浙公网安备33028202001002号
-        </a>
-      </p>
     </el-row>
   </div>
 </template>

@@ -15,7 +15,7 @@
                     :to="`/user/post/${item.postId}`"
                     class="comment-link"
                   >
-                    面经标题：{{ item.postTitle }}
+                    帖子标题：{{ item.postTitle }}
                   </router-link>
                 </el-text>
                 <el-text class="comment-update-time">

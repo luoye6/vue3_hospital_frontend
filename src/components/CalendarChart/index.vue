@@ -1,112 +1,79 @@
 <template>
-  <div
-    ref="chartDom"
-    class="echarts-container"
-    style="width: 1200px; height: 500px"
-  ></div>
+  <div ref="chartDom" style="width: 1200px; height: 500px"></div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watch } from "vue";
+import { ref, onMounted, watch } from "vue";
 import * as echarts from "echarts";
-import type { EChartsOption } from "echarts";
 
 // 定义 props
 const props = defineProps({
-  signRecords: {
-    type: Array as () => { signDate: string; doQuestionNum: number }[],
-    default: () => []
+  data: {
+    type: Array as () => { date: string; value: number }[],
+    required: true
+  },
+  year: {
+    type: String,
+    required: true
   }
 });
 
+// 获取 DOM 元素
 const chartDom = ref<HTMLElement | null>(null);
-let myChart: echarts.ECharts | null = null;
 
 // 初始化图表
 const initChart = () => {
-  if (chartDom.value) {
-    myChart = echarts.init(chartDom.value);
-    renderChart();
-  }
-};
+  if (!chartDom.value) return;
 
-// 渲染图表
-const renderChart = () => {
-  if (myChart) {
-    const option: EChartsOption = {
-      title: {
-        top: 30,
-        left: "center",
-        text: "每日刷题记录"
-      },
-      tooltip: {},
-      visualMap: {
-        min: 1,
-        max: 201,
-        type: "piecewise",
-        orient: "horizontal",
-        left: "center",
-        top: 65
-      },
-      calendar: {
-        top: 120,
-        left: 30,
-        right: 30,
-        cellSize: ["auto", 13],
-        range: new Date().getFullYear().toString(), // 默认显示当前年份
-        itemStyle: {
-          borderWidth: 0.5
-        },
-        yearLabel: { show: false }
-      },
-      series: {
-        type: "heatmap",
-        coordinateSystem: "calendar",
-        data: formatSignRecords(props.signRecords) // 格式化签到记录
+  const myChart = echarts.init(chartDom.value);
+
+  // 将数据转换为 ECharts 需要的格式
+  const eChartsData = props.data.map((item) => [item.date, item.value]);
+
+  const option: echarts.EChartsOption = {
+    tooltip: {
+      formatter: (params: any) => {
+        // 自定义 tooltip 内容
+        const date = params.data[0]; // 获取日期
+        const value = params.data[1]; // 获取值
+        return `日期: ${date}<br>就诊次数: ${value}`;
       }
-    };
-    myChart.setOption(option);
-  }
+    },
+    visualMap: {
+      show: false, // 不显示 visualMap
+      min: 0,
+      max: 1,
+      inRange: {
+        color: ["#ffffff", "#aff0b4"] // 值为 0 时白色，值为 1 时绿色
+      }
+    },
+    calendar: {
+      range: props.year // 使用父组件传递的年份
+    },
+    series: {
+      type: "heatmap",
+      coordinateSystem: "calendar",
+      data: eChartsData,
+      itemStyle: {
+        color: "#aff0b4" // 直接设置颜色为绿色
+      }
+    }
+  };
+
+  myChart.setOption(option);
 };
 
-// 格式化签到记录
-const formatSignRecords = (
-  records: { signDate: string; doQuestionNum: number }[]
-): [string, number][] => {
-  return records.map((record) => [record.signDate, record.doQuestionNum]);
-};
-
-// 监听窗口大小变化，重新渲染图表
-const resizeChart = () => {
-  if (myChart) {
-    myChart.resize();
-  }
-};
-
-// 监听 props.signRecords 变化，重新渲染图表
+// 监听 props.data 的变化，重新渲染图表
 watch(
-  () => props.signRecords,
+  () => props.data,
   () => {
-    renderChart();
-  }
+    initChart();
+  },
+  { deep: true }
 );
 
+// 组件挂载时初始化图表
 onMounted(() => {
   initChart();
-  window.addEventListener("resize", resizeChart, { passive: true });
-});
-
-onBeforeUnmount(() => {
-  if (myChart) {
-    myChart.dispose();
-  }
-  window.removeEventListener("resize", resizeChart);
 });
 </script>
-
-<style scoped>
-.echarts-container {
-  width: 100%;
-  height: 500px; /* 可以根据需要调整高度 */
-}
-</style>

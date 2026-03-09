@@ -1,4 +1,72 @@
 declare namespace API {
+  type Appointment = {
+    appointmentNumber?: number;
+    appointmentStatus?: number;
+    cancelReason?: string;
+    createTime?: string;
+    doctorScheduleId?: number;
+    id?: number;
+    isDelete?: number;
+    patientId?: number;
+    payStatus?: number;
+    paymentAmount?: number;
+    symptomDescription?: string;
+    updateTime?: string;
+  };
+
+  type AppointmentAddRequest = {
+    appointmentNumber?: number;
+    appointmentStatus?: number;
+    cancelReason?: string;
+    doctorScheduleId?: number;
+    patientId?: number;
+    payStatus?: number;
+    paymentAmount?: number;
+    symptomDescription?: string;
+  };
+
+  type AppointmentQueryRequest = {
+    appointmentNumber?: number;
+    appointmentStatus?: number;
+    cancelReason?: string;
+    current?: number;
+    doctorScheduleId?: number;
+    id?: number;
+    pageSize?: number;
+    patientId?: number;
+    payStatus?: number;
+    paymentAmount?: number;
+    sortField?: string;
+    sortOrder?: string;
+    symptomDescription?: string;
+  };
+
+  type AppointmentUpdateRequest = {
+    appointmentNumber?: number;
+    appointmentStatus?: number;
+    cancelReason?: string;
+    doctorScheduleId?: number;
+    id?: number;
+    patientId?: number;
+    payStatus?: number;
+    paymentAmount?: number;
+    symptomDescription?: string;
+  };
+
+  type AppointmentVO = {
+    appointmentNumber?: number;
+    appointmentStatus?: number;
+    cancelReason?: string;
+    createTime?: string;
+    doctorScheduleId?: number;
+    id?: number;
+    patientId?: number;
+    payStatus?: number;
+    paymentAmount?: number;
+    symptomDescription?: string;
+    updateTime?: string;
+  };
+
   type Barrage = {
     createTime?: string;
     id?: number;
@@ -45,6 +113,13 @@ declare namespace API {
     userId?: number;
   };
 
+  type BaseResponseAppointmentVO_ = {
+    code?: number;
+    data?: AppointmentVO;
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
   type BaseResponseBarrageVO_ = {
     code?: number;
     data?: BarrageVO;
@@ -66,6 +141,27 @@ declare namespace API {
     message?: string;
   };
 
+  type BaseResponseDepartmentVO_ = {
+    code?: number;
+    data?: DepartmentVO;
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
+  type BaseResponseDoctorScheduleVO_ = {
+    code?: number;
+    data?: DoctorScheduleVO;
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
+  type BaseResponseDoctorVO_ = {
+    code?: number;
+    data?: DoctorVO;
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
   type BaseResponseInt_ = {
     code?: number;
     data?: number;
@@ -76,6 +172,13 @@ declare namespace API {
   type BaseResponseListCommentVO_ = {
     code?: number;
     data?: CommentVO[];
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
+  type BaseResponseListDoctorScheduleRankVO_ = {
+    code?: number;
+    data?: DoctorScheduleRankVO[];
     hashMap?: Record<string, any>;
     message?: string;
   };
@@ -115,6 +218,20 @@ declare namespace API {
     message?: string;
   };
 
+  type BaseResponsePageAppointment_ = {
+    code?: number;
+    data?: PageAppointment_;
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
+  type BaseResponsePageAppointmentVO_ = {
+    code?: number;
+    data?: PageAppointmentVO_;
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
   type BaseResponsePageBarrage_ = {
     code?: number;
     data?: PageBarrage_;
@@ -139,6 +256,48 @@ declare namespace API {
   type BaseResponsePageCommentVO_ = {
     code?: number;
     data?: PageCommentVO_;
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
+  type BaseResponsePageDepartment_ = {
+    code?: number;
+    data?: PageDepartment_;
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
+  type BaseResponsePageDepartmentVO_ = {
+    code?: number;
+    data?: PageDepartmentVO_;
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
+  type BaseResponsePageDoctor_ = {
+    code?: number;
+    data?: PageDoctor_;
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
+  type BaseResponsePageDoctorSchedule_ = {
+    code?: number;
+    data?: PageDoctorSchedule_;
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
+  type BaseResponsePageDoctorScheduleVO_ = {
+    code?: number;
+    data?: PageDoctorScheduleVO_;
+    hashMap?: Record<string, any>;
+    message?: string;
+  };
+
+  type BaseResponsePageDoctorVO_ = {
+    code?: number;
+    data?: PageDoctorVO_;
     hashMap?: Record<string, any>;
     message?: string;
   };
@@ -171,44 +330,16 @@ declare namespace API {
     message?: string;
   };
 
-  type BaseResponsePageQuestion_ = {
+  type BaseResponsePagePrescription_ = {
     code?: number;
-    data?: PageQuestion_;
+    data?: PagePrescription_;
     hashMap?: Record<string, any>;
     message?: string;
   };
 
-  type BaseResponsePageQuestionBank_ = {
+  type BaseResponsePagePrescriptionVO_ = {
     code?: number;
-    data?: PageQuestionBank_;
-    hashMap?: Record<string, any>;
-    message?: string;
-  };
-
-  type BaseResponsePageQuestionBankQuestion_ = {
-    code?: number;
-    data?: PageQuestionBankQuestion_;
-    hashMap?: Record<string, any>;
-    message?: string;
-  };
-
-  type BaseResponsePageQuestionBankQuestionVO_ = {
-    code?: number;
-    data?: PageQuestionBankQuestionVO_;
-    hashMap?: Record<string, any>;
-    message?: string;
-  };
-
-  type BaseResponsePageQuestionBankVO_ = {
-    code?: number;
-    data?: PageQuestionBankVO_;
-    hashMap?: Record<string, any>;
-    message?: string;
-  };
-
-  type BaseResponsePageQuestionVO_ = {
-    code?: number;
-    data?: PageQuestionVO_;
+    data?: PagePrescriptionVO_;
     hashMap?: Record<string, any>;
     message?: string;
   };
@@ -234,34 +365,6 @@ declare namespace API {
     message?: string;
   };
 
-  type BaseResponsePageUserQuestionFavorites_ = {
-    code?: number;
-    data?: PageUserQuestionFavorites_;
-    hashMap?: Record<string, any>;
-    message?: string;
-  };
-
-  type BaseResponsePageUserQuestionFavoritesVO_ = {
-    code?: number;
-    data?: PageUserQuestionFavoritesVO_;
-    hashMap?: Record<string, any>;
-    message?: string;
-  };
-
-  type BaseResponsePageUserQuestionRecord_ = {
-    code?: number;
-    data?: PageUserQuestionRecord_;
-    hashMap?: Record<string, any>;
-    message?: string;
-  };
-
-  type BaseResponsePageUserQuestionRecordVO_ = {
-    code?: number;
-    data?: PageUserQuestionRecordVO_;
-    hashMap?: Record<string, any>;
-    message?: string;
-  };
-
   type BaseResponsePageUserVO_ = {
     code?: number;
     data?: PageUserVO_;
@@ -276,23 +379,9 @@ declare namespace API {
     message?: string;
   };
 
-  type BaseResponseQuestionBankQuestionVO_ = {
+  type BaseResponsePrescriptionVO_ = {
     code?: number;
-    data?: QuestionBankQuestionVO;
-    hashMap?: Record<string, any>;
-    message?: string;
-  };
-
-  type BaseResponseQuestionBankVO_ = {
-    code?: number;
-    data?: QuestionBankVO;
-    hashMap?: Record<string, any>;
-    message?: string;
-  };
-
-  type BaseResponseQuestionVO_ = {
-    code?: number;
-    data?: QuestionVO;
+    data?: PrescriptionVO;
     hashMap?: Record<string, any>;
     message?: string;
   };
@@ -325,25 +414,29 @@ declare namespace API {
     message?: string;
   };
 
-  type BaseResponseUserQuestionFavoritesVO_ = {
-    code?: number;
-    data?: UserQuestionFavoritesVO;
-    hashMap?: Record<string, any>;
-    message?: string;
-  };
-
-  type BaseResponseUserQuestionRecordVO_ = {
-    code?: number;
-    data?: UserQuestionRecordVO;
-    hashMap?: Record<string, any>;
-    message?: string;
-  };
-
   type BaseResponseUserVO_ = {
     code?: number;
     data?: UserVO;
     hashMap?: Record<string, any>;
     message?: string;
+  };
+
+  type bookAppointmentUsingPOSTParams = {
+    /** doctorScheduleId */
+    doctorScheduleId: number;
+    /** patientId */
+    patientId: number;
+    /** paymentAmount */
+    paymentAmount: number;
+    /** symptomDescription */
+    symptomDescription: string;
+  };
+
+  type cancelAppointmentUsingPOSTParams = {
+    /** cancelReason */
+    cancelReason: string;
+    /** id */
+    id: number;
   };
 
   type checkUsingGETParams = {
@@ -419,6 +512,183 @@ declare namespace API {
     id?: number;
   };
 
+  type Department = {
+    createTime?: string;
+    departmentDescription?: string;
+    departmentName?: string;
+    id?: number;
+    isDelete?: number;
+    isEnabled?: number;
+    updateTime?: string;
+  };
+
+  type DepartmentAddRequest = {
+    departmentDescription?: string;
+    departmentName?: string;
+  };
+
+  type DepartmentQueryRequest = {
+    current?: number;
+    departmentDescription?: string;
+    departmentName?: string;
+    id?: number;
+    isEnabled?: number;
+    pageSize?: number;
+    sortField?: string;
+    sortOrder?: string;
+  };
+
+  type DepartmentUpdateRequest = {
+    departmentDescription?: string;
+    departmentName?: string;
+    id?: number;
+    isEnabled?: number;
+  };
+
+  type DepartmentVO = {
+    createTime?: string;
+    departmentDescription?: string;
+    departmentName?: string;
+    id?: number;
+    isEnabled?: number;
+    updateTime?: string;
+  };
+
+  type Doctor = {
+    createTime?: string;
+    departmentId?: number;
+    doctorAvatar?: string;
+    doctorDescription?: string;
+    doctorName?: string;
+    doctorSex?: string;
+    doctorTitle?: string;
+    id?: number;
+    isDelete?: number;
+    isEnabled?: number;
+    updateTime?: string;
+  };
+
+  type DoctorAddRequest = {
+    departmentId?: number;
+    doctorAvatar?: string;
+    doctorDescription?: string;
+    doctorName?: string;
+    doctorSex?: string;
+    doctorTitle?: string;
+    isEnabled?: number;
+  };
+
+  type DoctorQueryRequest = {
+    current?: number;
+    departmentId?: number;
+    doctorDescription?: string;
+    doctorName?: string;
+    doctorTitle?: string;
+    id?: number;
+    isEnabled?: number;
+    pageSize?: number;
+    sortField?: string;
+    sortOrder?: string;
+  };
+
+  type DoctorSchedule = {
+    alreadyAppointment?: number;
+    createTime?: string;
+    doctorId?: number;
+    id?: number;
+    isDelete?: number;
+    isEnabled?: number;
+    maxAppointment?: number;
+    scheduleDate?: string;
+    timeSlot?: string;
+    updateTime?: string;
+  };
+
+  type DoctorScheduleAddRequest = {
+    alreadyAppointment?: number;
+    doctorId?: number;
+    isEnabled?: number;
+    maxAppointment?: number;
+    scheduleDate?: string;
+    timeSlot?: string;
+  };
+
+  type DoctorScheduleQueryRequest = {
+    alreadyAppointment?: number;
+    current?: number;
+    doctorId?: number;
+    id?: number;
+    isEnabled?: number;
+    maxAppointment?: number;
+    pageSize?: number;
+    scheduleDate?: string;
+    sortField?: string;
+    sortOrder?: string;
+    timeSlot?: string;
+  };
+
+  type DoctorScheduleRankVO = {
+    doctorId?: number;
+    doctorName?: string;
+    scheduleCount?: number;
+  };
+
+  type DoctorScheduleUpdateRequest = {
+    alreadyAppointment?: number;
+    doctorId?: number;
+    id?: number;
+    isEnabled?: number;
+    maxAppointment?: number;
+    scheduleDate?: string;
+    timeSlot?: string;
+  };
+
+  type DoctorScheduleVO = {
+    alreadyAppointment?: number;
+    createTime?: string;
+    doctorId?: number;
+    id?: number;
+    isEnabled?: number;
+    maxAppointment?: number;
+    scheduleDate?: string;
+    timeSlot?: string;
+    updateTime?: string;
+  };
+
+  type DoctorUpdateRequest = {
+    departmentId?: number;
+    doctorAvatar?: string;
+    doctorDescription?: string;
+    doctorName?: string;
+    doctorSex?: string;
+    doctorTitle?: string;
+    id?: number;
+    isEnabled?: number;
+  };
+
+  type DoctorVO = {
+    createTime?: string;
+    departmentId?: number;
+    doctorAvatar?: string;
+    doctorDescription?: string;
+    doctorName?: string;
+    doctorSex?: string;
+    doctorTitle?: string;
+    id?: number;
+    isEnabled?: number;
+    updateTime?: string;
+  };
+
+  type getAppointmentCalendarDataUsingGETParams = {
+    /** patientId */
+    patientId: number;
+  };
+
+  type getAppointmentVOByIdUsingGETParams = {
+    /** id */
+    id?: number;
+  };
+
   type getBarrageVOByIdUsingGETParams = {
     /** id */
     id?: number;
@@ -434,6 +704,21 @@ declare namespace API {
     id?: number;
   };
 
+  type getDepartmentVOByIdUsingGETParams = {
+    /** id */
+    id?: number;
+  };
+
+  type getDoctorScheduleVOByIdUsingGETParams = {
+    /** id */
+    id?: number;
+  };
+
+  type getDoctorVOByIdUsingGETParams = {
+    /** id */
+    id?: number;
+  };
+
   type getNoticeVOByIdUsingGETParams = {
     /** id */
     id?: number;
@@ -444,27 +729,7 @@ declare namespace API {
     id?: number;
   };
 
-  type getQuestionBankQuestionVOByIdUsingGETParams = {
-    /** id */
-    id?: number;
-  };
-
-  type getQuestionBankVOByIdUsingGETParams = {
-    current?: number;
-    description?: string;
-    id?: number;
-    needQueryQuestionList?: boolean;
-    notId?: number;
-    pageSize?: number;
-    picture?: string;
-    searchText?: string;
-    sortField?: string;
-    sortOrder?: string;
-    title?: string;
-    userId?: number;
-  };
-
-  type getQuestionVOByIdUsingGETParams = {
+  type getPrescriptionVOByIdUsingGETParams = {
     /** id */
     id?: number;
   };
@@ -477,21 +742,6 @@ declare namespace API {
   type getUserByIdUsingGETParams = {
     /** id */
     id?: number;
-  };
-
-  type getUserQuestionFavoritesVOByIdUsingGETParams = {
-    /** id */
-    id?: number;
-  };
-
-  type getUserQuestionRecordVOByIdUsingGETParams = {
-    /** id */
-    id?: number;
-  };
-
-  type getUserSignRecordsByYearUsingGETParams = {
-    /** userId */
-    userId: number;
   };
 
   type getUserVOByIdUsingGETParams = {
@@ -570,6 +820,32 @@ declare namespace API {
     column?: string;
   };
 
+  type PageAppointment_ = {
+    countId?: string;
+    current?: number;
+    maxLimit?: number;
+    optimizeCountSql?: boolean;
+    orders?: OrderItem[];
+    pages?: number;
+    records?: Appointment[];
+    searchCount?: boolean;
+    size?: number;
+    total?: number;
+  };
+
+  type PageAppointmentVO_ = {
+    countId?: string;
+    current?: number;
+    maxLimit?: number;
+    optimizeCountSql?: boolean;
+    orders?: OrderItem[];
+    pages?: number;
+    records?: AppointmentVO[];
+    searchCount?: boolean;
+    size?: number;
+    total?: number;
+  };
+
   type PageBarrage_ = {
     countId?: string;
     current?: number;
@@ -617,6 +893,84 @@ declare namespace API {
     orders?: OrderItem[];
     pages?: number;
     records?: CommentVO[];
+    searchCount?: boolean;
+    size?: number;
+    total?: number;
+  };
+
+  type PageDepartment_ = {
+    countId?: string;
+    current?: number;
+    maxLimit?: number;
+    optimizeCountSql?: boolean;
+    orders?: OrderItem[];
+    pages?: number;
+    records?: Department[];
+    searchCount?: boolean;
+    size?: number;
+    total?: number;
+  };
+
+  type PageDepartmentVO_ = {
+    countId?: string;
+    current?: number;
+    maxLimit?: number;
+    optimizeCountSql?: boolean;
+    orders?: OrderItem[];
+    pages?: number;
+    records?: DepartmentVO[];
+    searchCount?: boolean;
+    size?: number;
+    total?: number;
+  };
+
+  type PageDoctor_ = {
+    countId?: string;
+    current?: number;
+    maxLimit?: number;
+    optimizeCountSql?: boolean;
+    orders?: OrderItem[];
+    pages?: number;
+    records?: Doctor[];
+    searchCount?: boolean;
+    size?: number;
+    total?: number;
+  };
+
+  type PageDoctorSchedule_ = {
+    countId?: string;
+    current?: number;
+    maxLimit?: number;
+    optimizeCountSql?: boolean;
+    orders?: OrderItem[];
+    pages?: number;
+    records?: DoctorSchedule[];
+    searchCount?: boolean;
+    size?: number;
+    total?: number;
+  };
+
+  type PageDoctorScheduleVO_ = {
+    countId?: string;
+    current?: number;
+    maxLimit?: number;
+    optimizeCountSql?: boolean;
+    orders?: OrderItem[];
+    pages?: number;
+    records?: DoctorScheduleVO[];
+    searchCount?: boolean;
+    size?: number;
+    total?: number;
+  };
+
+  type PageDoctorVO_ = {
+    countId?: string;
+    current?: number;
+    maxLimit?: number;
+    optimizeCountSql?: boolean;
+    orders?: OrderItem[];
+    pages?: number;
+    records?: DoctorVO[];
     searchCount?: boolean;
     size?: number;
     total?: number;
@@ -674,79 +1028,27 @@ declare namespace API {
     total?: number;
   };
 
-  type PageQuestion_ = {
+  type PagePrescription_ = {
     countId?: string;
     current?: number;
     maxLimit?: number;
     optimizeCountSql?: boolean;
     orders?: OrderItem[];
     pages?: number;
-    records?: Question[];
+    records?: Prescription[];
     searchCount?: boolean;
     size?: number;
     total?: number;
   };
 
-  type PageQuestionBank_ = {
+  type PagePrescriptionVO_ = {
     countId?: string;
     current?: number;
     maxLimit?: number;
     optimizeCountSql?: boolean;
     orders?: OrderItem[];
     pages?: number;
-    records?: QuestionBank[];
-    searchCount?: boolean;
-    size?: number;
-    total?: number;
-  };
-
-  type PageQuestionBankQuestion_ = {
-    countId?: string;
-    current?: number;
-    maxLimit?: number;
-    optimizeCountSql?: boolean;
-    orders?: OrderItem[];
-    pages?: number;
-    records?: QuestionBankQuestion[];
-    searchCount?: boolean;
-    size?: number;
-    total?: number;
-  };
-
-  type PageQuestionBankQuestionVO_ = {
-    countId?: string;
-    current?: number;
-    maxLimit?: number;
-    optimizeCountSql?: boolean;
-    orders?: OrderItem[];
-    pages?: number;
-    records?: QuestionBankQuestionVO[];
-    searchCount?: boolean;
-    size?: number;
-    total?: number;
-  };
-
-  type PageQuestionBankVO_ = {
-    countId?: string;
-    current?: number;
-    maxLimit?: number;
-    optimizeCountSql?: boolean;
-    orders?: OrderItem[];
-    pages?: number;
-    records?: QuestionBankVO[];
-    searchCount?: boolean;
-    size?: number;
-    total?: number;
-  };
-
-  type PageQuestionVO_ = {
-    countId?: string;
-    current?: number;
-    maxLimit?: number;
-    optimizeCountSql?: boolean;
-    orders?: OrderItem[];
-    pages?: number;
-    records?: QuestionVO[];
+    records?: PrescriptionVO[];
     searchCount?: boolean;
     size?: number;
     total?: number;
@@ -786,58 +1088,6 @@ declare namespace API {
     orders?: OrderItem[];
     pages?: number;
     records?: UserAiMessageVO[];
-    searchCount?: boolean;
-    size?: number;
-    total?: number;
-  };
-
-  type PageUserQuestionFavorites_ = {
-    countId?: string;
-    current?: number;
-    maxLimit?: number;
-    optimizeCountSql?: boolean;
-    orders?: OrderItem[];
-    pages?: number;
-    records?: UserQuestionFavorites[];
-    searchCount?: boolean;
-    size?: number;
-    total?: number;
-  };
-
-  type PageUserQuestionFavoritesVO_ = {
-    countId?: string;
-    current?: number;
-    maxLimit?: number;
-    optimizeCountSql?: boolean;
-    orders?: OrderItem[];
-    pages?: number;
-    records?: UserQuestionFavoritesVO[];
-    searchCount?: boolean;
-    size?: number;
-    total?: number;
-  };
-
-  type PageUserQuestionRecord_ = {
-    countId?: string;
-    current?: number;
-    maxLimit?: number;
-    optimizeCountSql?: boolean;
-    orders?: OrderItem[];
-    pages?: number;
-    records?: UserQuestionRecord[];
-    searchCount?: boolean;
-    size?: number;
-    total?: number;
-  };
-
-  type PageUserQuestionRecordVO_ = {
-    countId?: string;
-    current?: number;
-    maxLimit?: number;
-    optimizeCountSql?: boolean;
-    orders?: OrderItem[];
-    pages?: number;
-    records?: UserQuestionRecordVO[];
     searchCount?: boolean;
     size?: number;
     total?: number;
@@ -937,189 +1187,57 @@ declare namespace API {
     userId?: number;
   };
 
-  type Question = {
-    answer?: string;
-    content?: string;
+  type Prescription = {
+    appointmentId?: number;
     createTime?: string;
-    difficulty?: string;
-    editTime?: string;
-    favourNum?: number;
+    diagnosticResult?: string;
     id?: number;
     isDelete?: number;
-    tags?: string;
-    title?: string;
+    patientId?: number;
+    precautions?: string;
+    prescriptionContent?: string;
     updateTime?: string;
-    userId?: number;
-    viewNum?: number;
   };
 
-  type QuestionAddRequest = {
-    answer?: string;
-    content?: string;
-    difficulty?: string;
-    tags?: string[];
-    title?: string;
+  type PrescriptionAddRequest = {
+    appointmentId?: number;
+    diagnosticResult?: string;
+    patientId?: number;
+    precautions?: string;
+    prescriptionContent?: string;
   };
 
-  type QuestionBank = {
-    createTime?: string;
-    description?: string;
-    editTime?: string;
-    id?: number;
-    isDelete?: number;
-    picture?: string;
-    title?: string;
-    updateTime?: string;
-    userId?: number;
-  };
-
-  type QuestionBankAddRequest = {
-    description?: string;
-    picture?: string;
-    title?: string;
-  };
-
-  type QuestionBankEditRequest = {
-    description?: string;
-    id?: number;
-    picture?: string;
-    title?: string;
-  };
-
-  type QuestionBankQueryRequest = {
+  type PrescriptionQueryRequest = {
+    appointmentId?: number;
     current?: number;
-    description?: string;
+    diagnosticResult?: string;
     id?: number;
-    needQueryQuestionList?: boolean;
-    notId?: number;
     pageSize?: number;
-    picture?: string;
-    searchText?: string;
+    patientId?: number;
+    precautions?: string;
+    prescriptionContent?: string;
     sortField?: string;
     sortOrder?: string;
-    title?: string;
-    userId?: number;
   };
 
-  type QuestionBankQuestion = {
+  type PrescriptionUpdateRequest = {
+    appointmentId?: number;
+    diagnosticResult?: string;
+    id?: number;
+    patientId?: number;
+    precautions?: string;
+    prescriptionContent?: string;
+  };
+
+  type PrescriptionVO = {
+    appointmentId?: number;
     createTime?: string;
+    diagnosticResult?: string;
     id?: number;
-    questionBankId?: number;
-    questionId?: number;
+    patientId?: number;
+    precautions?: string;
+    prescriptionContent?: string;
     updateTime?: string;
-    userId?: number;
-  };
-
-  type QuestionBankQuestionAddRequest = {
-    questionBankId?: number;
-    questionId?: number;
-  };
-
-  type QuestionBankQuestionQueryRequest = {
-    current?: number;
-    id?: number;
-    notId?: number;
-    pageSize?: number;
-    questionBankId?: number;
-    questionId?: number;
-    sortField?: string;
-    sortOrder?: string;
-    userId?: number;
-  };
-
-  type QuestionBankQuestionRemoveRequest = {
-    questionBankId?: number;
-    questionId?: number;
-  };
-
-  type QuestionBankQuestionUpdateRequest = {
-    id?: number;
-    questionBankId?: number;
-    questionId?: number;
-  };
-
-  type QuestionBankQuestionVO = {
-    createTime?: string;
-    id?: number;
-    questionBankId?: number;
-    questionId?: number;
-    tagList?: string[];
-    updateTime?: string;
-    user?: UserVO;
-    userId?: number;
-  };
-
-  type QuestionBankUpdateRequest = {
-    description?: string;
-    id?: number;
-    picture?: string;
-    title?: string;
-  };
-
-  type QuestionBankVO = {
-    createTime?: string;
-    description?: string;
-    id?: number;
-    picture?: string;
-    questionPage?: PageQuestionVO_;
-    title?: string;
-    updateTime?: string;
-    user?: UserVO;
-    userId?: number;
-  };
-
-  type QuestionEditRequest = {
-    answer?: string;
-    content?: string;
-    difficulty?: string;
-    favourNum?: number;
-    id?: number;
-    tags?: string[];
-    title?: string;
-    viewNum?: number;
-  };
-
-  type QuestionQueryRequest = {
-    answer?: string;
-    content?: string;
-    current?: number;
-    difficulty?: string;
-    id?: number;
-    notId?: number;
-    pageSize?: number;
-    questionBankId?: number;
-    searchText?: string;
-    sortField?: string;
-    sortOrder?: string;
-    tags?: string[];
-    title?: string;
-    userId?: number;
-  };
-
-  type QuestionUpdateRequest = {
-    answer?: string;
-    content?: string;
-    difficulty?: string;
-    favourNum?: number;
-    id?: number;
-    tags?: string[];
-    title?: string;
-    viewNum?: number;
-  };
-
-  type QuestionVO = {
-    answer?: string;
-    content?: string;
-    createTime?: string;
-    difficulty?: string;
-    favourNum?: number;
-    id?: number;
-    tagList?: string[];
-    title?: string;
-    updateTime?: string;
-    user?: UserVO;
-    userId?: number;
-    viewNum?: number;
   };
 
   type uploadFileUsingPOSTParams = {
@@ -1127,10 +1245,12 @@ declare namespace API {
   };
 
   type User = {
+    aiRemainNumber?: number;
     balance?: number;
     createTime?: string;
     editTime?: string;
     id?: number;
+    identity?: string;
     isDelete?: number;
     mpOpenId?: string;
     unionId?: string;
@@ -1139,6 +1259,7 @@ declare namespace API {
     userAvatar?: string;
     userName?: string;
     userPassword?: string;
+    userPhone?: string;
     userProfile?: string;
     userRole?: string;
   };
@@ -1217,6 +1338,7 @@ declare namespace API {
   };
 
   type UserQueryRequest = {
+    aiRemainNumber?: number;
     balance?: number;
     current?: number;
     id?: number;
@@ -1228,119 +1350,6 @@ declare namespace API {
     userName?: string;
     userProfile?: string;
     userRole?: string;
-  };
-
-  type UserQuestionFavorites = {
-    createTime?: string;
-    id?: number;
-    isDelete?: number;
-    questionId?: number;
-    remark?: string;
-    status?: number;
-    updateTime?: string;
-    userId?: number;
-  };
-
-  type UserQuestionFavoritesAddRequest = {
-    questionId?: number;
-    remark?: string;
-    status?: number;
-    userId?: number;
-  };
-
-  type UserQuestionFavoritesEditRequest = {
-    id?: number;
-    questionId?: number;
-    remark?: string;
-    status?: number;
-    userId?: number;
-  };
-
-  type UserQuestionFavoritesQueryRequest = {
-    current?: number;
-    id?: number;
-    pageSize?: number;
-    questionId?: number;
-    remark?: string;
-    sortField?: string;
-    sortOrder?: string;
-    status?: number;
-    tagList?: string[];
-    title?: string;
-    userId?: number;
-  };
-
-  type UserQuestionFavoritesUpdateRequest = {
-    id?: number;
-    questionId?: number;
-    remark?: string;
-    status?: number;
-    userId?: number;
-  };
-
-  type UserQuestionFavoritesVO = {
-    createTime?: string;
-    id?: number;
-    questionId?: number;
-    remark?: string;
-    status?: number;
-    updateTime?: string;
-    userId?: number;
-  };
-
-  type UserQuestionRecord = {
-    createTime?: string;
-    doQuestionNum?: number;
-    id?: number;
-    signDate?: string;
-    updateTime?: string;
-    userId?: number;
-  };
-
-  type UserQuestionRecordAddRequest = {
-    doQuestionNum?: number;
-    signDate?: string;
-    userId?: number;
-  };
-
-  type UserQuestionRecordEditRequest = {
-    createTime?: string;
-    doQuestionNum?: number;
-    id?: number;
-    signDate?: string;
-    updateTime?: string;
-    userId?: number;
-  };
-
-  type UserQuestionRecordQueryRequest = {
-    createTime?: string;
-    current?: number;
-    doQuestionNum?: number;
-    id?: number;
-    pageSize?: number;
-    signDate?: string;
-    sortField?: string;
-    sortOrder?: string;
-    updateTime?: string;
-    userId?: number;
-  };
-
-  type UserQuestionRecordUpdateRequest = {
-    createTime?: string;
-    doQuestionNum?: number;
-    id?: number;
-    signDate?: string;
-    updateTime?: string;
-    userId?: number;
-  };
-
-  type UserQuestionRecordVO = {
-    createTime?: string;
-    doQuestionNum?: number;
-    id?: number;
-    signDate?: string;
-    updateTime?: string;
-    userId?: number;
   };
 
   type UserRegisterRequest = {
@@ -1356,6 +1365,7 @@ declare namespace API {
   };
 
   type UserUpdateRequest = {
+    aiRemainNumber?: number;
     balance?: number;
     id?: number;
     userAvatar?: string;
@@ -1365,11 +1375,13 @@ declare namespace API {
   };
 
   type UserVO = {
+    aiRemainNumber?: number;
     balance?: number;
     createTime?: string;
     id?: number;
     userAvatar?: string;
     userName?: string;
+    userPhone?: string;
     userProfile?: string;
     userRole?: string;
   };
